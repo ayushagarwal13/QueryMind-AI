@@ -1,0 +1,51 @@
+{
+    "timestamp": "2026-12-05T12:43:33.755220+00:00",
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "device": "cpu",
+    "environment": {
+        "python": "3.12.0",
+        "operating_system": "Windows",
+        "processor": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD"
+    },
+    "model_loading": {
+        "cold_model_load_ms": 1758.1141999689862,
+        "cached_access_ms": 0.00011895000352524221,
+        "cache_access_speedup": 14780278.670575233,
+        "cache_hits": 10000,
+        "same_model_instance": true
+    },
+    "embedding_generation": {
+        "documents_per_run": 32,
+        "repetitions": 5,
+        "individual_runs_ms": [
+            478.66020002402365,
+            454.1486999951303,
+            478.34039997542277,
+            470.3836999833584,
+            471.807699999772
+        ],
+        "batch_runs_ms": [
+            103.21110003860667,
+            126.96759996470064,
+            107.88780002621934,
+            126.39699998544529,
+            92.45960001135245
+        ],
+        "individual_mean_ms": 470.6681399955414,
+        "batch_mean_ms": 111.38462000526488,
+        "individual_median_ms": 471.807699999772,
+        "batch_median_ms": 107.88780002621934,
+        "batch_speedup": 4.373133013047919,
+        "batch_latency_reduction_percent": 77.13309892435595,
+        "individual_documents_per_second": 67.82424280064836,
+        "batch_documents_per_second": 296.60443527649306,
+        "consistency": {
+            "embedding_dimension": 384,
+            "embedding_count": 32,
+            "data_type": "float32",
+            "minimum_cosine_similarity": 1.0,
+            "maximum_absolute_difference": 5.774199962615967e-08,
+            "normalization_passed": true
+        }
+    }
+}

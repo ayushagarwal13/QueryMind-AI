@@ -1,0 +1,1284 @@
+{
+    "phase": "baseline",
+    "timestamp": "2026-12-05T13:13:47.111449+00:00",
+    "llm_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "environment": {
+        "python": "3.12.0",
+        "operating_system": "Windows",
+        "processor": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD"
+    },
+    "summaries": {
+        "revenue_ranking": {
+            "repetitions": 5,
+            "correct_runs": 5,
+            "result_accuracy_percent": 100.0,
+            "mean_latency_ms": 1978.1668800045736,
+            "median_latency_ms": 1575.5443999660201,
+            "minimum_latency_ms": 1387.0664000278339,
+            "maximum_latency_ms": 3806.104499963112,
+            "sample_p95_latency_ms": 3380.3497599787074,
+            "total_llm_calls": 5,
+            "average_llm_calls_per_query": 1.0,
+            "total_reported_tokens": 6520,
+            "average_reported_tokens_per_query": 1304.0,
+            "llm_free_runs": 0,
+            "llm_free_rate_percent": 0.0,
+            "complete_token_accounting": true,
+            "benchmark_passed": true
+        },
+        "product_filtering": {
+            "repetitions": 5,
+            "correct_runs": 5,
+            "result_accuracy_percent": 100.0,
+            "mean_latency_ms": 2254.90621997742,
+            "median_latency_ms": 2183.229999965988,
+            "minimum_latency_ms": 2076.468799961731,
+            "maximum_latency_ms": 2592.0918000047095,
+            "sample_p95_latency_ms": 2542.2819199971855,
+            "total_llm_calls": 10,
+            "average_llm_calls_per_query": 2.0,
+            "total_reported_tokens": 13982,
+            "average_reported_tokens_per_query": 2796.4,
+            "llm_free_runs": 0,
+            "llm_free_rate_percent": 0.0,
+            "complete_token_accounting": true,
+            "benchmark_passed": true
+        }
+    },
+    "runs": {
+        "revenue_ranking": [
+            {
+                "status": "executed",
+                "graph_latency_ms": 1677.3308000410907,
+                "understanding_method": "llm",
+                "planning_method": "python",
+                "validation_passed": true,
+                "expected_rows": 12,
+                "actual_rows": 12,
+                "result_correct": true,
+                "tracking_valid": true,
+                "complete_token_accounting": true,
+                "node_latency_ms": {
+                    "understanding": 1587.7207000157796,
+                    "retrieval": 18.650899990461767,
+                    "schema_linking": 0.07440004264935851,
+                    "planning": 2.3589999764226377,
+                    "generation": 0.15579996397718787,
+                    "validation": 4.290600016247481,
+                    "decision": 0.04640000406652689,
+                    "execution": 57.07749997964129
+                },
+                "llm_usage": {
+                    "attempted_calls": 1,
+                    "successful_calls": 1,
+                    "failed_calls": 0,
+                    "responses_with_token_usage": 1,
+                    "responses_without_token_usage": 0,
+                    "prompt_tokens": 1133,
+                    "completion_tokens": 171,
+                    "total_tokens": 1304,
+                    "request_latency_ms": 1585.0142000126652
+                },
+                "llm_usage_by_node": {
+                    "understanding": {
+                        "attempted_calls": 1,
+                        "successful_calls": 1,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 1,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 1133,
+                        "completion_tokens": 171,
+                        "total_tokens": 1304,
+                        "request_latency_ms": 1585.0142000126652
+                    },
+                    "retrieval": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "schema_linking": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "planning": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "generation": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "validation": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "decision": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "execution": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    }
+                }
+            },
+            {
+                "status": "executed",
+                "graph_latency_ms": 1575.5443999660201,
+                "understanding_method": "llm",
+                "planning_method": "python",
+                "validation_passed": true,
+                "expected_rows": 12,
+                "actual_rows": 12,
+                "result_correct": true,
+                "tracking_valid": true,
+                "complete_token_accounting": true,
+                "node_latency_ms": {
+                    "understanding": 1492.6106000202708,
+                    "retrieval": 19.922400009818375,
+                    "schema_linking": 0.0801000278443098,
+                    "planning": 0.41290000081062317,
+                    "generation": 0.1306000049225986,
+                    "validation": 4.462799988687038,
+                    "decision": 0.049399968702346087,
+                    "execution": 50.514700007624924
+                },
+                "llm_usage": {
+                    "attempted_calls": 1,
+                    "successful_calls": 1,
+                    "failed_calls": 0,
+                    "responses_with_token_usage": 1,
+                    "responses_without_token_usage": 0,
+                    "prompt_tokens": 1133,
+                    "completion_tokens": 171,
+                    "total_tokens": 1304,
+                    "request_latency_ms": 1490.7525000162423
+                },
+                "llm_usage_by_node": {
+                    "understanding": {
+                        "attempted_calls": 1,
+                        "successful_calls": 1,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 1,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 1133,
+                        "completion_tokens": 171,
+                        "total_tokens": 1304,
+                        "request_latency_ms": 1490.7525000162423
+                    },
+                    "retrieval": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "schema_linking": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "planning": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "generation": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "validation": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "decision": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "execution": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    }
+                }
+            },
+            {
+                "status": "executed",
+                "graph_latency_ms": 3806.104499963112,
+                "understanding_method": "llm",
+                "planning_method": "python",
+                "validation_passed": true,
+                "expected_rows": 12,
+                "actual_rows": 12,
+                "result_correct": true,
+                "tracking_valid": true,
+                "complete_token_accounting": true,
+                "node_latency_ms": {
+                    "understanding": 3717.0202000415884,
+                    "retrieval": 17.633099982049316,
+                    "schema_linking": 0.06829999620094895,
+                    "planning": 0.41530001908540726,
+                    "generation": 0.13429997488856316,
+                    "validation": 4.1732999961823225,
+                    "decision": 0.05059997783973813,
+                    "execution": 59.26579999504611
+                },
+                "llm_usage": {
+                    "attempted_calls": 1,
+                    "successful_calls": 1,
+                    "failed_calls": 0,
+                    "responses_with_token_usage": 1,
+                    "responses_without_token_usage": 0,
+                    "prompt_tokens": 1133,
+                    "completion_tokens": 171,
+                    "total_tokens": 1304,
+                    "request_latency_ms": 3714.7943999734707
+                },
+                "llm_usage_by_node": {
+                    "understanding": {
+                        "attempted_calls": 1,
+                        "successful_calls": 1,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 1,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 1133,
+                        "completion_tokens": 171,
+                        "total_tokens": 1304,
+                        "request_latency_ms": 3714.7943999734707
+                    },
+                    "retrieval": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "schema_linking": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "planning": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "generation": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "validation": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "decision": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "execution": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    }
+                }
+            },
+            {
+                "status": "executed",
+                "graph_latency_ms": 1444.7883000248112,
+                "understanding_method": "llm",
+                "planning_method": "python",
+                "validation_passed": true,
+                "expected_rows": 12,
+                "actual_rows": 12,
+                "result_correct": true,
+                "tracking_valid": true,
+                "complete_token_accounting": true,
+                "node_latency_ms": {
+                    "understanding": 1367.9725999827497,
+                    "retrieval": 17.409700027201325,
+                    "schema_linking": 0.06309995660558343,
+                    "planning": 0.42370002483949065,
+                    "generation": 0.13729999773204327,
+                    "validation": 4.053400014527142,
+                    "decision": 0.03899994771927595,
+                    "execution": 47.92549996636808
+                },
+                "llm_usage": {
+                    "attempted_calls": 1,
+                    "successful_calls": 1,
+                    "failed_calls": 0,
+                    "responses_with_token_usage": 1,
+                    "responses_without_token_usage": 0,
+                    "prompt_tokens": 1133,
+                    "completion_tokens": 171,
+                    "total_tokens": 1304,
+                    "request_latency_ms": 1366.1225999821909
+                },
+                "llm_usage_by_node": {
+                    "understanding": {
+                        "attempted_calls": 1,
+                        "successful_calls": 1,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 1,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 1133,
+                        "completion_tokens": 171,
+                        "total_tokens": 1304,
+                        "request_latency_ms": 1366.1225999821909
+                    },
+                    "retrieval": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "schema_linking": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "planning": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "generation": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "validation": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "decision": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "execution": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    }
+                }
+            },
+            {
+                "status": "executed",
+                "graph_latency_ms": 1387.0664000278339,
+                "understanding_method": "llm",
+                "planning_method": "python",
+                "validation_passed": true,
+                "expected_rows": 12,
+                "actual_rows": 12,
+                "result_correct": true,
+                "tracking_valid": true,
+                "complete_token_accounting": true,
+                "node_latency_ms": {
+                    "understanding": 1317.140999948606,
+                    "retrieval": 16.172099974937737,
+                    "schema_linking": 0.0700999516993761,
+                    "planning": 0.37540000630542636,
+                    "generation": 0.11419999646022916,
+                    "validation": 3.800800011958927,
+                    "decision": 0.03090000245720148,
+                    "execution": 42.75899997446686
+                },
+                "llm_usage": {
+                    "attempted_calls": 1,
+                    "successful_calls": 1,
+                    "failed_calls": 0,
+                    "responses_with_token_usage": 1,
+                    "responses_without_token_usage": 0,
+                    "prompt_tokens": 1133,
+                    "completion_tokens": 171,
+                    "total_tokens": 1304,
+                    "request_latency_ms": 1314.8407000117004
+                },
+                "llm_usage_by_node": {
+                    "understanding": {
+                        "attempted_calls": 1,
+                        "successful_calls": 1,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 1,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 1133,
+                        "completion_tokens": 171,
+                        "total_tokens": 1304,
+                        "request_latency_ms": 1314.8407000117004
+                    },
+                    "retrieval": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "schema_linking": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "planning": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "generation": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "validation": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "decision": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "execution": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    }
+                }
+            }
+        ],
+        "product_filtering": [
+            {
+                "status": "executed",
+                "graph_latency_ms": 2343.0423999670893,
+                "understanding_method": "llm",
+                "planning_method": "llm",
+                "validation_passed": true,
+                "expected_rows": 496,
+                "actual_rows": 496,
+                "result_correct": true,
+                "tracking_valid": true,
+                "complete_token_accounting": true,
+                "node_latency_ms": {
+                    "understanding": 1135.9634000109509,
+                    "retrieval": 19.385799998417497,
+                    "schema_linking": 0.06160000339150429,
+                    "planning": 1168.8207000261173,
+                    "generation": 0.07800001185387373,
+                    "validation": 1.9621000392362475,
+                    "decision": 0.04050001734867692,
+                    "execution": 9.355899994261563
+                },
+                "llm_usage": {
+                    "attempted_calls": 2,
+                    "successful_calls": 2,
+                    "failed_calls": 0,
+                    "responses_with_token_usage": 2,
+                    "responses_without_token_usage": 0,
+                    "prompt_tokens": 2535,
+                    "completion_tokens": 259,
+                    "total_tokens": 2794,
+                    "request_latency_ms": 2301.263300003484
+                },
+                "llm_usage_by_node": {
+                    "understanding": {
+                        "attempted_calls": 1,
+                        "successful_calls": 1,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 1,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 1132,
+                        "completion_tokens": 129,
+                        "total_tokens": 1261,
+                        "request_latency_ms": 1133.3387999911793
+                    },
+                    "retrieval": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "schema_linking": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "planning": {
+                        "attempted_calls": 1,
+                        "successful_calls": 1,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 1,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 1403,
+                        "completion_tokens": 130,
+                        "total_tokens": 1533,
+                        "request_latency_ms": 1167.9245000123046
+                    },
+                    "generation": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "validation": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "decision": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "execution": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    }
+                }
+            },
+            {
+                "status": "executed",
+                "graph_latency_ms": 2183.229999965988,
+                "understanding_method": "llm",
+                "planning_method": "llm",
+                "validation_passed": true,
+                "expected_rows": 496,
+                "actual_rows": 496,
+                "result_correct": true,
+                "tracking_valid": true,
+                "complete_token_accounting": true,
+                "node_latency_ms": {
+                    "understanding": 1089.9155999650247,
+                    "retrieval": 16.480700054671615,
+                    "schema_linking": 0.05370000144466758,
+                    "planning": 1052.610500017181,
+                    "generation": 0.0735999783501029,
+                    "validation": 1.9467000383883715,
+                    "decision": 0.03880000440403819,
+                    "execution": 15.341199992690235
+                },
+                "llm_usage": {
+                    "attempted_calls": 2,
+                    "successful_calls": 2,
+                    "failed_calls": 0,
+                    "responses_with_token_usage": 2,
+                    "responses_without_token_usage": 0,
+                    "prompt_tokens": 2535,
+                    "completion_tokens": 259,
+                    "total_tokens": 2794,
+                    "request_latency_ms": 2140.07619995391
+                },
+                "llm_usage_by_node": {
+                    "understanding": {
+                        "attempted_calls": 1,
+                        "successful_calls": 1,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 1,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 1132,
+                        "completion_tokens": 129,
+                        "total_tokens": 1261,
+                        "request_latency_ms": 1088.0184999550693
+                    },
+                    "retrieval": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "schema_linking": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "planning": {
+                        "attempted_calls": 1,
+                        "successful_calls": 1,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 1,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 1403,
+                        "completion_tokens": 130,
+                        "total_tokens": 1533,
+                        "request_latency_ms": 1052.0576999988407
+                    },
+                    "generation": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "validation": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "decision": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "execution": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    }
+                }
+            },
+            {
+                "status": "executed",
+                "graph_latency_ms": 2592.0918000047095,
+                "understanding_method": "llm",
+                "planning_method": "llm",
+                "validation_passed": true,
+                "expected_rows": 496,
+                "actual_rows": 496,
+                "result_correct": true,
+                "tracking_valid": true,
+                "complete_token_accounting": true,
+                "node_latency_ms": {
+                    "understanding": 1162.1300999540836,
+                    "retrieval": 14.731200004462153,
+                    "schema_linking": 0.04680000711232424,
+                    "planning": 1398.329499992542,
+                    "generation": 0.061700004152953625,
+                    "validation": 1.7803999944590032,
+                    "decision": 0.03890000516548753,
+                    "execution": 7.91919999755919
+                },
+                "llm_usage": {
+                    "attempted_calls": 2,
+                    "successful_calls": 2,
+                    "failed_calls": 0,
+                    "responses_with_token_usage": 2,
+                    "responses_without_token_usage": 0,
+                    "prompt_tokens": 2534,
+                    "completion_tokens": 272,
+                    "total_tokens": 2806,
+                    "request_latency_ms": 2557.872400037013
+                },
+                "llm_usage_by_node": {
+                    "understanding": {
+                        "attempted_calls": 1,
+                        "successful_calls": 1,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 1,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 1132,
+                        "completion_tokens": 142,
+                        "total_tokens": 1274,
+                        "request_latency_ms": 1160.0389000377618
+                    },
+                    "retrieval": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "schema_linking": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "planning": {
+                        "attempted_calls": 1,
+                        "successful_calls": 1,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 1,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 1402,
+                        "completion_tokens": 130,
+                        "total_tokens": 1532,
+                        "request_latency_ms": 1397.8334999992512
+                    },
+                    "generation": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "validation": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "decision": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "execution": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    }
+                }
+            },
+            {
+                "status": "executed",
+                "graph_latency_ms": 2076.468799961731,
+                "understanding_method": "llm",
+                "planning_method": "llm",
+                "validation_passed": true,
+                "expected_rows": 496,
+                "actual_rows": 496,
+                "result_correct": true,
+                "tracking_valid": true,
+                "complete_token_accounting": true,
+                "node_latency_ms": {
+                    "understanding": 1018.4982999926433,
+                    "retrieval": 15.195899992249906,
+                    "schema_linking": 0.04740001168102026,
+                    "planning": 1025.4564000060782,
+                    "generation": 0.11659995652735233,
+                    "validation": 3.035700006876141,
+                    "decision": 0.025500019546598196,
+                    "execution": 6.507999962195754
+                },
+                "llm_usage": {
+                    "attempted_calls": 2,
+                    "successful_calls": 2,
+                    "failed_calls": 0,
+                    "responses_with_token_usage": 2,
+                    "responses_without_token_usage": 0,
+                    "prompt_tokens": 2535,
+                    "completion_tokens": 259,
+                    "total_tokens": 2794,
+                    "request_latency_ms": 2041.4168000570498
+                },
+                "llm_usage_by_node": {
+                    "understanding": {
+                        "attempted_calls": 1,
+                        "successful_calls": 1,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 1,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 1132,
+                        "completion_tokens": 129,
+                        "total_tokens": 1261,
+                        "request_latency_ms": 1016.6701000416651
+                    },
+                    "retrieval": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "schema_linking": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "planning": {
+                        "attempted_calls": 1,
+                        "successful_calls": 1,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 1,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 1403,
+                        "completion_tokens": 130,
+                        "total_tokens": 1533,
+                        "request_latency_ms": 1024.7467000153847
+                    },
+                    "generation": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "validation": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "decision": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "execution": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    }
+                }
+            },
+            {
+                "status": "executed",
+                "graph_latency_ms": 2079.6980999875814,
+                "understanding_method": "llm",
+                "planning_method": "llm",
+                "validation_passed": true,
+                "expected_rows": 496,
+                "actual_rows": 496,
+                "result_correct": true,
+                "tracking_valid": true,
+                "complete_token_accounting": true,
+                "node_latency_ms": {
+                    "understanding": 1046.0813000099733,
+                    "retrieval": 14.659300039056689,
+                    "schema_linking": 0.05690002581104636,
+                    "planning": 992.5399000057951,
+                    "generation": 0.11799996718764305,
+                    "validation": 2.322999993339181,
+                    "decision": 0.0847000046633184,
+                    "execution": 14.445099979639053
+                },
+                "llm_usage": {
+                    "attempted_calls": 2,
+                    "successful_calls": 2,
+                    "failed_calls": 0,
+                    "responses_with_token_usage": 2,
+                    "responses_without_token_usage": 0,
+                    "prompt_tokens": 2535,
+                    "completion_tokens": 259,
+                    "total_tokens": 2794,
+                    "request_latency_ms": 2035.9049999970011
+                },
+                "llm_usage_by_node": {
+                    "understanding": {
+                        "attempted_calls": 1,
+                        "successful_calls": 1,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 1,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 1132,
+                        "completion_tokens": 129,
+                        "total_tokens": 1261,
+                        "request_latency_ms": 1044.2165000131354
+                    },
+                    "retrieval": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "schema_linking": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "planning": {
+                        "attempted_calls": 1,
+                        "successful_calls": 1,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 1,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 1403,
+                        "completion_tokens": 130,
+                        "total_tokens": 1533,
+                        "request_latency_ms": 991.6884999838658
+                    },
+                    "generation": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "validation": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "decision": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    },
+                    "execution": {
+                        "attempted_calls": 0,
+                        "successful_calls": 0,
+                        "failed_calls": 0,
+                        "responses_with_token_usage": 0,
+                        "responses_without_token_usage": 0,
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                        "request_latency_ms": 0.0
+                    }
+                }
+            }
+        ]
+    }
+}

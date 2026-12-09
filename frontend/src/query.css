@@ -1,0 +1,598 @@
+/* =========================================
+   QUERYMIND AI — QUERY WORKSPACE
+========================================= */
+
+.query-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    min-width: 0;
+}
+
+
+/* =========================================
+   READ-ONLY SECURITY INDICATOR
+========================================= */
+
+.query-security-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 14px;
+
+    border: 1px solid rgba(52, 211, 153, 0.18);
+    border-radius: 8px;
+
+    background: rgba(52, 211, 153, 0.05);
+
+    color: var(--success);
+
+    font-size: 11px;
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   QUERY INPUT PANEL
+========================================= */
+
+.query-input-panel {
+    min-width: 0;
+    padding: 27px;
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    background: linear-gradient(145deg,
+            #101c2c,
+            #0d1726);
+}
+
+.query-panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    margin-bottom: 26px;
+}
+
+.query-assistant-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    flex-shrink: 0;
+
+    border: 1px solid rgba(45, 212, 191, 0.2);
+    border-radius: 13px;
+
+    background: rgba(45, 212, 191, 0.08);
+
+    color: var(--primary-light);
+}
+
+.query-panel-heading h2 {
+    font-size: 21px;
+    font-weight: 650;
+    letter-spacing: -0.5px;
+
+    color: var(--text-primary);
+}
+
+.query-panel-heading p {
+    margin-top: 8px;
+
+    font-size: 12px;
+    line-height: 1.7;
+
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   NATURAL LANGUAGE INPUT
+========================================= */
+
+.query-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.query-textarea-container {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.query-input-label {
+    color: var(--text-primary);
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.query-textarea {
+    display: block;
+
+    width: 100%;
+    min-height: 145px;
+
+    padding: 18px;
+
+    border: 1px solid var(--border-light);
+    border-radius: 11px;
+
+    background: #080f1c;
+
+    color: var(--text-primary);
+
+    font-size: 14px;
+    line-height: 1.85;
+
+    resize: vertical;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+.query-textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.query-textarea:focus {
+    border-color: var(--primary-dark);
+
+    box-shadow:
+        0 0 0 3px rgba(45, 212, 191, 0.07);
+}
+
+.query-textarea:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.query-input-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    font-size: 10px;
+    line-height: 1.5;
+
+    color: var(--text-muted);
+}
+
+
+/* =========================================
+   QUERY ACTION BUTTONS
+========================================= */
+
+.query-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.query-actions .secondary-button {
+    min-height: 43px;
+    padding: 11px 18px;
+}
+
+.query-submit {
+    min-width: 175px;
+    min-height: 43px;
+
+    padding: 12px 22px;
+}
+
+.query-submit:disabled {
+    transform: none;
+    filter: none;
+}
+
+
+/* =========================================
+   QUERY ERROR MESSAGE
+========================================= */
+
+.query-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    margin-top: 20px;
+    padding: 15px;
+
+    border: 1px solid rgba(248, 113, 113, 0.2);
+    border-radius: 9px;
+
+    background: rgba(248, 113, 113, 0.05);
+
+    color: var(--danger);
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.query-error svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.query-error span {
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   QUERY PROCESSING STATE
+========================================= */
+
+.query-processing {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    margin-top: 22px;
+    padding: 20px;
+
+    border: 1px solid rgba(45, 212, 191, 0.15);
+    border-radius: 11px;
+
+    background: rgba(45, 212, 191, 0.035);
+}
+
+.processing-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 47px;
+    height: 47px;
+
+    flex-shrink: 0;
+
+    border: 1px solid rgba(45, 212, 191, 0.2);
+    border-radius: 11px;
+
+    background: rgba(45, 212, 191, 0.06);
+
+    color: var(--primary);
+}
+
+.query-processing h3 {
+    font-size: 13px;
+    font-weight: 600;
+
+    color: var(--primary-light);
+}
+
+.query-processing p {
+    margin-top: 7px;
+
+    font-size: 11px;
+    line-height: 1.7;
+
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   SUGGESTED QUESTIONS PANEL
+========================================= */
+
+.suggestions-panel {
+    min-width: 0;
+    padding: 24px;
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    background: var(--surface);
+}
+
+.suggestions-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+}
+
+.suggestion-card {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+
+    min-width: 0;
+    min-height: 105px;
+
+    padding: 17px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: #101b2b;
+
+    text-align: left;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s,
+        transform 0.2s;
+}
+
+.suggestion-card:not(:disabled):hover {
+    transform: translateY(-2px);
+
+    border-color: rgba(45, 212, 191, 0.35);
+
+    background: rgba(45, 212, 191, 0.045);
+}
+
+.suggestion-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.suggestion-top span {
+    color: var(--primary);
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.suggestion-top svg {
+    flex-shrink: 0;
+
+    color: var(--text-muted);
+
+    transition: color 0.2s;
+}
+
+.suggestion-card:hover .suggestion-top svg {
+    color: var(--primary-light);
+}
+
+.suggestion-card p {
+    color: var(--text-primary);
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   INITIAL QUERY EMPTY STATE
+========================================= */
+
+.query-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+
+    min-height: 280px;
+
+    padding: 40px 25px;
+
+    border: 1px dashed var(--border-light);
+    border-radius: 14px;
+
+    background: rgba(13, 23, 38, 0.65);
+
+    text-align: center;
+}
+
+.query-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 70px;
+    height: 70px;
+
+    margin-bottom: 4px;
+
+    border: 1px solid rgba(45, 212, 191, 0.15);
+    border-radius: 19px;
+
+    background: rgba(45, 212, 191, 0.06);
+
+    color: var(--primary);
+
+    box-shadow:
+        0 0 35px rgba(45, 212, 191, 0.04);
+}
+
+.query-empty-state h3 {
+    font-size: 18px;
+    font-weight: 600;
+
+    color: var(--text-primary);
+}
+
+.query-empty-state p {
+    max-width: 440px;
+
+    font-size: 12px;
+    line-height: 1.85;
+
+    color: var(--text-secondary);
+}
+
+.query-empty-features {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 8px;
+}
+
+.query-empty-features>span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 8px 11px;
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    background: var(--surface);
+
+    color: var(--text-secondary);
+
+    font-size: 10px;
+}
+
+.query-empty-features svg {
+    color: var(--primary);
+}
+
+
+/* =========================================
+   RESPONSIVE QUERY WORKSPACE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .query-input-panel {
+        padding: 22px;
+    }
+
+    .suggestions-panel {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .query-workspace {
+        gap: 17px;
+    }
+
+    .query-input-panel {
+        padding: 17px;
+    }
+
+    .query-panel-heading {
+        align-items: flex-start;
+        gap: 12px;
+
+        margin-bottom: 22px;
+    }
+
+    .query-assistant-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+    }
+
+    .query-assistant-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .query-panel-heading h2 {
+        font-size: 18px;
+    }
+
+    .query-panel-heading p {
+        font-size: 11px;
+    }
+
+    .query-textarea {
+        min-height: 150px;
+
+        padding: 13px;
+
+        font-size: 13px;
+    }
+
+    .query-input-footer {
+        flex-wrap: wrap;
+        font-size: 9px;
+    }
+
+    .query-actions {
+        flex-wrap: wrap;
+        gap: 9px;
+    }
+
+    .query-submit {
+        min-width: 0;
+        flex: 1;
+
+        padding: 11px 13px;
+    }
+
+    .query-actions .secondary-button {
+        padding: 10px 12px;
+    }
+
+    .suggestions-panel {
+        padding: 17px;
+    }
+
+    .suggestions-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .suggestion-card {
+        min-height: 90px;
+        padding: 14px;
+    }
+
+    .query-processing {
+        padding: 13px;
+        gap: 11px;
+    }
+
+    .processing-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .processing-icon svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .query-empty-state {
+        padding: 25px 17px;
+    }
+
+    .query-empty-state h3 {
+        font-size: 16px;
+    }
+
+    .query-empty-features {
+        gap: 8px;
+    }
+
+}

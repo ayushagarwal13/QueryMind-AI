@@ -1,0 +1,763 @@
+/* =========================================
+   QUERYMIND AI — RESULTS PANEL
+========================================= */
+
+.results-panel {
+    min-width: 0;
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    background: var(--surface);
+
+    overflow: hidden;
+
+    animation: fade-in-up 0.3s ease-out;
+}
+
+
+/* =========================================
+   RESULTS HEADER
+========================================= */
+
+.results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+
+    padding: 23px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.result-status {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    min-width: 0;
+}
+
+.result-status>svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.result-success>svg {
+    color: var(--success);
+}
+
+.result-notice>svg {
+    color: var(--warning);
+}
+
+.result-status h3 {
+    font-size: 15px;
+    font-weight: 600;
+
+    color: var(--text-primary);
+}
+
+.result-status p {
+    margin-top: 7px;
+
+    font-size: 12px;
+    line-height: 1.7;
+
+    color: var(--text-secondary);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   SECONDARY ACTION BUTTON
+========================================= */
+
+.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 36px;
+    padding: 9px 13px;
+
+    flex-shrink: 0;
+
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+
+    background: var(--surface-hover);
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s,
+        color 0.2s;
+}
+
+.secondary-button:hover {
+    border-color: rgba(45, 212, 191, 0.35);
+
+    background: rgba(45, 212, 191, 0.07);
+
+    color: var(--primary-light);
+}
+
+
+/* =========================================
+   EXECUTION METADATA
+========================================= */
+
+.result-metadata {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 14px;
+
+    padding: 20px 23px;
+
+    background: rgba(8, 15, 28, 0.3);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.result-meta-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    min-width: 0;
+
+    padding: 13px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: #0a1321;
+}
+
+.result-meta-item>svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+
+    color: var(--primary);
+}
+
+.result-meta-item>div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    min-width: 0;
+}
+
+.result-meta-item span {
+    color: var(--text-secondary);
+
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.result-meta-item strong {
+    color: var(--text-primary);
+
+    font-size: 16px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   RESULT NAVIGATION TABS
+========================================= */
+
+.result-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 0 23px;
+
+    border-bottom: 1px solid var(--border);
+
+    overflow-x: auto;
+}
+
+.result-tab {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    flex-shrink: 0;
+
+    padding: 16px 15px;
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    transition: color 0.2s;
+}
+
+.result-tab:hover {
+    color: var(--text-primary);
+}
+
+.result-tab-active {
+    color: var(--primary-light);
+}
+
+.result-tab-active::after {
+    position: absolute;
+
+    content: "";
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 2px;
+
+    background: var(--primary);
+
+    border-radius: 3px 3px 0 0;
+}
+
+.result-content {
+    min-width: 0;
+    padding: 23px;
+}
+
+
+/* =========================================
+   DYNAMIC RESULT TABLE
+========================================= */
+
+.result-table-wrapper {
+    width: 100%;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    overflow-x: auto;
+}
+
+.result-table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 12px;
+    text-align: left;
+}
+
+.result-table thead {
+    background: #152235;
+}
+
+.result-table th {
+    padding: 15px 17px;
+
+    border-bottom: 1px solid var(--border);
+
+    color: #cbd5e1;
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    white-space: nowrap;
+}
+
+.result-table td {
+    max-width: 320px;
+
+    padding: 15px 17px;
+
+    border-bottom: 1px solid rgba(35, 50, 71, 0.65);
+
+    color: var(--text-primary);
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+.result-table th:first-child,
+.result-table td:first-child {
+    width: 50px;
+
+    color: var(--text-muted);
+
+    text-align: center;
+}
+
+.result-table tbody tr {
+    background: #0d1726;
+
+    transition: background 0.15s;
+}
+
+.result-table tbody tr:nth-child(even) {
+    background: #101b2b;
+}
+
+.result-table tbody tr:hover {
+    background: rgba(45, 212, 191, 0.055);
+}
+
+.result-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =========================================
+   TABLE PAGINATION
+========================================= */
+
+.table-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-top: 18px;
+}
+
+.table-pagination>span {
+    color: var(--text-secondary);
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pagination-controls .icon-button {
+    width: 32px;
+    height: 32px;
+}
+
+.pagination-controls>span {
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   DYNAMIC BAR VISUALIZATION
+========================================= */
+
+.result-chart {
+    padding: 20px;
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    background: #0a1321;
+}
+
+.result-chart-heading {
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.result-chart-heading h3 {
+    color: var(--text-primary);
+
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.result-chart-heading p {
+    margin-top: 8px;
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.result-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+
+    padding: 25px 0 10px;
+}
+
+.result-bar-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.result-bar-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.result-bar-label>span {
+    min-width: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.result-bar-label strong {
+    flex-shrink: 0;
+
+    color: var(--text-primary);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.result-bar-track {
+    width: 100%;
+    height: 23px;
+
+    border: 1px solid var(--border);
+    border-radius: 5px;
+
+    background: #132033;
+
+    overflow: hidden;
+}
+
+.result-bar-fill {
+    height: 100%;
+
+    border-radius: 4px;
+
+    background: linear-gradient(90deg,
+            #0d9488,
+            #2dd4bf,
+            #5eead4);
+
+    transform-origin: left;
+
+    animation: grow-bar 0.6s ease-out;
+
+    transition: filter 0.2s;
+}
+
+.result-bar-fill:hover {
+    filter: brightness(1.15);
+}
+
+@keyframes grow-bar {
+
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+
+}
+
+
+/* =========================================
+   GENERATED SQL VIEWER
+========================================= */
+
+.sql-viewer {
+    min-width: 0;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: #080f1c;
+
+    overflow: hidden;
+}
+
+.sql-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 12px 17px;
+
+    background: #132033;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.sql-toolbar>span {
+    color: var(--primary-light);
+
+    font-size: 11px;
+    font-weight: 500;
+
+    letter-spacing: 0.3px;
+}
+
+.sql-viewer pre {
+    min-height: 110px;
+
+    margin: 0;
+    padding: 24px;
+
+    overflow-x: auto;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.sql-viewer code {
+    color: #5eead4;
+
+    font-family:
+        "Cascadia Code",
+        "Consolas",
+        monospace;
+
+    font-size: 13px;
+    line-height: 1.9;
+
+    user-select: text;
+}
+
+.sql-footer {
+    padding: 13px 17px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--text-muted);
+
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.sql-viewer>p[role="alert"] {
+    padding: 12px 17px;
+
+    color: var(--warning);
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   CLARIFICATION AND ERROR MESSAGES
+========================================= */
+
+.result-message {
+    margin: 23px;
+    padding: 17px;
+
+    border: 1px solid rgba(251, 191, 36, 0.17);
+
+    border-radius: 9px;
+
+    background: rgba(251, 191, 36, 0.045);
+
+    color: var(--text-primary);
+}
+
+.result-message p {
+    font-size: 13px;
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   EMPTY RESULT STATE
+========================================= */
+
+.result-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    min-height: 230px;
+
+    padding: 25px;
+
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+
+    text-align: center;
+}
+
+.result-empty>svg {
+    color: var(--primary);
+    opacity: 0.65;
+}
+
+.result-empty h3 {
+    color: var(--text-primary);
+
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.result-empty p {
+    max-width: 380px;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   RESPONSIVE RESULT LAYOUT
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .result-metadata {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .results-header {
+        align-items: flex-start;
+        flex-direction: column;
+
+        padding: 17px;
+    }
+
+    .result-metadata {
+        gap: 10px;
+        padding: 15px;
+    }
+
+    .result-meta-item {
+        padding: 10px;
+        gap: 7px;
+    }
+
+    .result-meta-item strong {
+        font-size: 13px;
+    }
+
+    .result-meta-item>svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .result-tabs {
+        gap: 3px;
+        padding: 0 10px;
+    }
+
+    .result-tab {
+        padding: 14px 10px;
+
+        font-size: 10px;
+    }
+
+    .result-tab svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .result-content {
+        padding: 15px;
+    }
+
+    .result-table th,
+    .result-table td {
+        padding: 12px;
+
+        font-size: 11px;
+    }
+
+    .table-pagination {
+        flex-wrap: wrap;
+    }
+
+    .result-chart {
+        padding: 15px;
+    }
+
+    .result-bar-track {
+        height: 18px;
+    }
+
+    .result-bar-label strong {
+        font-size: 11px;
+    }
+
+    .sql-viewer pre {
+        padding: 16px;
+    }
+
+    .sql-viewer code {
+        font-size: 11px;
+    }
+
+    .result-message {
+        margin: 15px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .result-metadata {
+        grid-template-columns: 1fr;
+    }
+
+}

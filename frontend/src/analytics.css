@@ -1,0 +1,723 @@
+/* =========================================
+   QUERYMIND AI — ANALYTICS LAYOUT
+========================================= */
+
+.analytics-container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+
+/* =========================================
+   KPI CARDS
+========================================= */
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.metric-card {
+    position: relative;
+
+    min-width: 0;
+    min-height: 155px;
+    padding: 20px;
+
+    overflow: hidden;
+
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    background: linear-gradient(145deg,
+            #101c2c,
+            #0d1726);
+
+    transition:
+        border-color 0.2s,
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+
+    border-color: var(--border-light);
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.metric-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.metric-header>span {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    color: var(--text-secondary);
+}
+
+.metric-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 39px;
+    height: 39px;
+
+    flex-shrink: 0;
+
+    border: 1px solid currentColor;
+    border-radius: 10px;
+}
+
+.metric-teal .metric-icon {
+    background: rgba(45, 212, 191, 0.08);
+    border-color: rgba(45, 212, 191, 0.15);
+    color: #2dd4bf;
+}
+
+.metric-blue .metric-icon {
+    background: rgba(96, 165, 250, 0.08);
+    border-color: rgba(96, 165, 250, 0.15);
+    color: #60a5fa;
+}
+
+.metric-green .metric-icon {
+    background: rgba(52, 211, 153, 0.08);
+    border-color: rgba(52, 211, 153, 0.15);
+    color: #34d399;
+}
+
+.metric-purple .metric-icon {
+    background: rgba(129, 140, 248, 0.08);
+    border-color: rgba(129, 140, 248, 0.15);
+    color: #818cf8;
+}
+
+.metric-value {
+    margin-top: 16px;
+
+    font-size: clamp(22px, 2.1vw, 30px);
+    font-weight: 650;
+    letter-spacing: -0.9px;
+
+    font-variant-numeric: tabular-nums;
+
+    color: var(--text-primary);
+
+    overflow-wrap: anywhere;
+}
+
+.metric-description {
+    margin-top: 9px;
+
+    font-size: 11px;
+    line-height: 1.6;
+
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   ANALYTICAL PANELS
+========================================= */
+
+.analytics-chart-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.4fr) minmax(0, 1fr);
+
+    gap: 20px;
+}
+
+.analytics-panel {
+    min-width: 0;
+    padding: 24px;
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    background: var(--surface);
+}
+
+.panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 22px;
+}
+
+.panel-heading h3 {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.25px;
+
+    color: var(--text-primary);
+}
+
+.panel-heading p {
+    margin-top: 7px;
+
+    font-size: 11px;
+    line-height: 1.6;
+
+    color: var(--text-secondary);
+}
+
+.panel-heading>svg {
+    flex-shrink: 0;
+    color: var(--text-muted);
+}
+
+
+/* =========================================
+   LATENCY GRAPH
+========================================= */
+
+.latency-chart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 210px;
+}
+
+.latency-chart svg {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    overflow: visible;
+}
+
+.latency-chart circle {
+    cursor: crosshair;
+}
+
+.latency-chart circle:hover {
+    r: 6px;
+    fill: #ffffff;
+}
+
+
+/* =========================================
+   PERFORMANCE SUMMARY
+========================================= */
+
+.performance-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 14px;
+
+    margin-top: 15px;
+    padding-top: 19px;
+
+    border-top: 1px solid var(--border);
+}
+
+.performance-summary>div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.performance-summary>div:not(:first-child) {
+    padding-left: 14px;
+    border-left: 1px solid var(--border);
+}
+
+.performance-summary span {
+    color: var(--text-secondary);
+
+    font-size: 11px;
+}
+
+.performance-summary strong {
+    color: var(--text-primary);
+
+    font-size: 16px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   DONUT DISTRIBUTION CHART
+========================================= */
+
+.distribution-chart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 22px;
+
+    min-height: 215px;
+}
+
+.donut-chart {
+    width: 145px;
+    height: 145px;
+
+    flex-shrink: 0;
+}
+
+.donut-chart circle {
+    transition: stroke-width 0.2s;
+}
+
+.donut-chart circle:hover {
+    stroke-width: 18;
+}
+
+.chart-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.legend-dot {
+    width: 9px;
+    height: 9px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+}
+
+.legend-label {
+    flex: 1;
+
+    min-width: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.legend-item strong {
+    color: var(--text-primary);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================
+   EMPTY CHART STATES
+========================================= */
+
+.chart-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    min-height: 215px;
+
+    padding: 20px;
+
+    border: 1px dashed rgba(148, 163, 184, 0.14);
+    border-radius: 10px;
+
+    background: rgba(8, 15, 28, 0.25);
+
+    text-align: center;
+}
+
+.chart-empty svg {
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+.chart-empty span {
+    max-width: 230px;
+
+    font-size: 12px;
+    line-height: 1.7;
+
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   REQUEST QUALITY METRICS
+========================================= */
+
+.quality-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 15px;
+}
+
+.quality-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    min-height: 110px;
+
+    padding: 18px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: #0a1321;
+}
+
+.quality-item span {
+    font-size: 11px;
+    line-height: 1.6;
+
+    color: var(--text-secondary);
+}
+
+.quality-item strong {
+    font-size: 25px;
+    font-weight: 650;
+    letter-spacing: -0.7px;
+
+    font-variant-numeric: tabular-nums;
+
+    color: var(--primary-light);
+}
+
+.benchmark-notice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 18px;
+    padding: 13px 15px;
+
+    border: 1px solid rgba(96, 165, 250, 0.12);
+    border-radius: 8px;
+
+    background: rgba(96, 165, 250, 0.045);
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.benchmark-notice svg {
+    flex-shrink: 0;
+    color: var(--info);
+}
+
+
+/* =========================================
+   DATABASE INTELLIGENCE
+========================================= */
+
+.schema-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.schema-stat {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    min-width: 0;
+
+    padding: 14px 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: #0a1321;
+
+    transition: border-color 0.2s;
+}
+
+.schema-stat:hover {
+    border-color: rgba(45, 212, 191, 0.25);
+}
+
+.schema-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 33px;
+    height: 33px;
+
+    flex-shrink: 0;
+
+    border-radius: 8px;
+
+    background: rgba(45, 212, 191, 0.07);
+
+    color: var(--primary);
+}
+
+.schema-stat>div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    min-width: 0;
+}
+
+.schema-stat span {
+    color: var(--text-secondary);
+
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.schema-stat strong {
+    color: var(--text-primary);
+
+    font-size: 20px;
+    font-weight: 650;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.schema-footer {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-top: 19px;
+    padding-top: 15px;
+
+    border-top: 1px solid var(--border);
+
+    font-size: 11px;
+    line-height: 1.5;
+
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   SYSTEM STATUS INDICATORS
+========================================= */
+
+.status-dot {
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+}
+
+.status-online {
+    background: var(--success);
+
+    box-shadow:
+        0 0 9px rgba(52, 211, 153, 0.3);
+}
+
+.status-unknown {
+    background: var(--text-muted);
+}
+
+.rotating {
+    animation: rotate-icon 1s linear infinite;
+}
+
+@keyframes rotate-icon {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE ANALYTICS
+========================================= */
+
+@media (max-width: 1450px) {
+
+    .distribution-chart {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .chart-legend {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 1200px) {
+
+    .metrics-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .quality-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .analytics-chart-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .distribution-chart {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 30px;
+    }
+
+    .chart-legend {
+        max-width: 330px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .analytics-container {
+        gap: 16px;
+    }
+
+    .metrics-grid {
+        gap: 10px;
+    }
+
+    .metric-card {
+        min-height: 145px;
+        padding: 13px;
+    }
+
+    .metric-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .metric-header>span {
+        font-size: 11px;
+    }
+
+    .metric-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .metric-icon svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .metric-value {
+        font-size: 22px;
+    }
+
+    .metric-description {
+        font-size: 10px;
+    }
+
+    .analytics-panel {
+        padding: 17px;
+    }
+
+    .analytics-chart-grid {
+        gap: 16px;
+    }
+
+    .distribution-chart {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .quality-grid {
+        gap: 10px;
+    }
+
+    .quality-item {
+        padding: 13px;
+    }
+
+    .quality-item strong {
+        font-size: 22px;
+    }
+
+    .schema-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .performance-summary {
+        gap: 8px;
+    }
+
+    .performance-summary>div:not(:first-child) {
+        padding-left: 8px;
+    }
+
+    .performance-summary strong {
+        font-size: 12px;
+    }
+
+    .latency-chart {
+        min-height: 150px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .metrics-grid,
+    .quality-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

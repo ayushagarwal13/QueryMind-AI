@@ -1,0 +1,598 @@
+/* =========================================
+   QUERYMIND AI — QUERY HISTORY
+========================================= */
+
+.history-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    min-width: 0;
+}
+
+
+/* =========================================
+   HISTORY PANEL
+========================================= */
+
+.history-panel {
+    min-width: 0;
+
+    padding: 24px;
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    background: var(--surface);
+}
+
+.history-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.history-heading-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.history-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    border: 1px solid rgba(45, 212, 191, 0.18);
+    border-radius: 12px;
+
+    background: rgba(45, 212, 191, 0.07);
+
+    color: var(--primary-light);
+}
+
+.history-heading-content h2 {
+    font-size: 19px;
+    font-weight: 600;
+
+    color: var(--text-primary);
+}
+
+.history-heading-content p {
+    margin-top: 7px;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   SEARCH AND FILTER TOOLBAR
+========================================= */
+
+.history-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-bottom: 22px;
+}
+
+.history-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    flex: 1;
+
+    min-width: 180px;
+    min-height: 43px;
+
+    padding: 0 13px;
+
+    border: 1px solid var(--border-light);
+    border-radius: 9px;
+
+    background: #0a1321;
+
+    color: var(--text-muted);
+
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+.history-search:focus-within {
+    border-color: var(--primary-dark);
+
+    box-shadow:
+        0 0 0 3px rgba(45, 212, 191, 0.07);
+
+    color: var(--primary);
+}
+
+.history-search svg {
+    flex-shrink: 0;
+}
+
+.history-search input {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: var(--text-primary);
+
+    font-size: 12px;
+}
+
+.history-search input::placeholder {
+    color: var(--text-muted);
+}
+
+
+/* =========================================
+   STATUS FILTER
+========================================= */
+
+.history-filter {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    min-height: 43px;
+
+    padding: 0 12px;
+
+    border: 1px solid var(--border-light);
+    border-radius: 9px;
+
+    background: #0a1321;
+
+    color: var(--text-secondary);
+}
+
+.history-filter:focus-within {
+    border-color: var(--primary-dark);
+}
+
+.history-filter svg {
+    flex-shrink: 0;
+}
+
+.history-filter select {
+    max-width: 100%;
+
+    padding: 12px 5px;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: var(--text-primary);
+
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+.history-filter select option {
+    background: var(--surface);
+
+    color: var(--text-primary);
+}
+
+.history-toolbar .secondary-button {
+    min-height: 43px;
+}
+
+
+/* =========================================
+   HISTORY TABLE
+========================================= */
+
+.history-table-wrapper {
+    width: 100%;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    overflow-x: auto;
+}
+
+.history-table {
+    width: 100%;
+    min-width: 850px;
+
+    border-collapse: collapse;
+
+    text-align: left;
+}
+
+.history-table thead {
+    background: #152235;
+}
+
+.history-table th {
+    padding: 16px 15px;
+
+    border-bottom: 1px solid var(--border);
+
+    color: #cbd5e1;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.history-table td {
+    padding: 17px 15px;
+
+    border-bottom: 1px solid rgba(35, 50, 71, 0.65);
+
+    color: var(--text-primary);
+
+    font-size: 12px;
+
+    vertical-align: middle;
+}
+
+.history-table tbody tr {
+    background: var(--surface);
+
+    transition: background 0.2s;
+}
+
+.history-table tbody tr:nth-child(even) {
+    background: #101b2b;
+}
+
+.history-table tbody tr:hover {
+    background: rgba(45, 212, 191, 0.04);
+}
+
+.history-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =========================================
+   QUESTION COLUMN
+========================================= */
+
+.history-question {
+    max-width: 260px;
+    min-width: 160px;
+
+    color: var(--text-primary);
+
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.7;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   QUERY STATUS INDICATORS
+========================================= */
+
+.history-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 6px 9px;
+
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    font-size: 10px;
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+.history-status svg {
+    flex-shrink: 0;
+}
+
+.history-status-success {
+    border-color: rgba(52, 211, 153, 0.17);
+
+    background: rgba(52, 211, 153, 0.07);
+
+    color: var(--success);
+}
+
+.history-status-danger {
+    border-color: rgba(248, 113, 113, 0.17);
+
+    background: rgba(248, 113, 113, 0.07);
+
+    color: var(--danger);
+}
+
+.history-status-warning {
+    border-color: rgba(251, 191, 36, 0.17);
+
+    background: rgba(251, 191, 36, 0.07);
+
+    color: var(--warning);
+}
+
+.history-status-info {
+    border-color: rgba(96, 165, 250, 0.17);
+
+    background: rgba(96, 165, 250, 0.07);
+
+    color: var(--info);
+}
+
+.history-status-neutral {
+    border-color: var(--border);
+
+    background: var(--surface-hover);
+
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   EXECUTION METADATA
+========================================= */
+
+.history-latency,
+.history-row-count {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+}
+
+.history-latency svg,
+.history-row-count svg {
+    flex-shrink: 0;
+
+    color: var(--text-muted);
+}
+
+.history-planning-method {
+    display: inline-block;
+
+    padding: 5px 9px;
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    background: var(--surface-hover);
+
+    color: var(--text-secondary);
+
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.history-timestamp {
+    color: var(--text-secondary);
+
+    font-size: 11px;
+    line-height: 1.7;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   OPEN PREVIOUS RESULT BUTTON
+========================================= */
+
+.history-open-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 7px 10px;
+
+    border: 1px solid rgba(45, 212, 191, 0.15);
+    border-radius: 7px;
+
+    background: rgba(45, 212, 191, 0.05);
+
+    color: var(--primary-light);
+
+    font-size: 11px;
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s;
+}
+
+.history-open-button:not(:disabled):hover {
+    border-color: rgba(45, 212, 191, 0.35);
+
+    background: rgba(45, 212, 191, 0.12);
+}
+
+
+/* =========================================
+   EMPTY HISTORY STATE
+========================================= */
+
+.history-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+
+    min-height: 290px;
+
+    padding: 35px;
+
+    border: 1px dashed var(--border-light);
+    border-radius: 10px;
+
+    background: rgba(8, 15, 28, 0.3);
+
+    text-align: center;
+}
+
+.history-empty>svg {
+    color: var(--primary);
+
+    opacity: 0.7;
+}
+
+.history-empty h3 {
+    color: var(--text-primary);
+
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.history-empty p {
+    max-width: 380px;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   HISTORY FOOTER
+========================================= */
+
+.history-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 21px;
+    padding-top: 17px;
+
+    border-top: 1px solid var(--border);
+}
+
+.history-footer span {
+    color: var(--text-muted);
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   RESPONSIVE HISTORY PAGE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .history-panel {
+        padding: 20px;
+    }
+
+    .history-table th,
+    .history-table td {
+        padding: 14px 12px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .history-page {
+        gap: 17px;
+    }
+
+    .history-panel {
+        padding: 15px;
+    }
+
+    .history-heading-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .history-heading-icon svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .history-heading-content {
+        gap: 11px;
+    }
+
+    .history-heading-content h2 {
+        font-size: 16px;
+    }
+
+    .history-heading-content p {
+        font-size: 10px;
+    }
+
+    .history-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+    .history-search {
+        min-width: 0;
+    }
+
+    .history-filter select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .history-empty {
+        min-height: 240px;
+        padding: 22px 15px;
+    }
+
+    .history-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
