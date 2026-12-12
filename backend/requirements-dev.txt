@@ -1,0 +1,7 @@
+-r requirements.txt
+
+# Automated testing
+pytest==9.2.0
+
+# Synthetic database generation
+Faker==40.63.0

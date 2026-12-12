@@ -1,0 +1,57 @@
+# Environment variables and secrets
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+
+# Testing and coverage
+tests/
+.pytest_cache/
+.coverage
+htmlcov/
+pytest.ini
+
+# Development dependencies
+requirements-dev.txt
+
+# Development and database scripts
+scripts/
+debug_nvidia.py
+
+# Git
+.git/
+.gitignore
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Logs and temporary files
+**/*.log
+**/*.tmp
+**/*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local model and package caches
+.cache/
+**/.cache/
+
+# Documentation
+README.md
