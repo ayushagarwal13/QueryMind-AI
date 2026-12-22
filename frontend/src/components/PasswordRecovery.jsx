@@ -18,6 +18,15 @@ import {
     completePasswordReset
 } from "../lib/api.js";
 
+import PasswordRequirements from "./PasswordRequirements.jsx";
+
+import {
+    isValidPassword,
+    getPasswordError
+} from "../lib/passwordValidation.js";
+
+const DEMO_EMAIL = "demo@querymind";
+
 
 export default function PasswordRecovery({
     onBack,
@@ -62,6 +71,16 @@ export default function PasswordRecovery({
 
         setError("");
         setMessage("");
+
+        if (email.trim().toLowerCase() === DEMO_EMAIL) {
+
+            setError(
+                "The public demo password cannot be changed or reset."
+            );
+
+            return;
+        }
+
         setLoading(true);
 
         try {
@@ -99,6 +118,15 @@ export default function PasswordRecovery({
         setError("");
         setMessage("");
 
+        if (email.trim().toLowerCase() === DEMO_EMAIL) {
+
+            setError(
+                "The public demo password cannot be changed or reset."
+            );
+
+            return;
+        }
+
         if (!/^[0-9]{6}$/.test(otp)) {
 
             setError("Enter a valid six-digit code.");
@@ -107,17 +135,11 @@ export default function PasswordRecovery({
 
         }
 
-        if (
-            Array.from(password).length < 15 ||
-            Array.from(password).length > 128
-        ) {
+        if (!isValidPassword(password)) {
 
-            setError(
-                "Password must contain 15–128 characters."
-            );
+            setError(getPasswordError(password));
 
             return;
-
         }
 
         if (password !== confirmPassword) {
@@ -275,7 +297,7 @@ export default function PasswordRecovery({
                                     id="new-password"
                                     type="password"
                                     autoComplete="new-password"
-                                    placeholder="At least 15 characters"
+                                    placeholder="Create a strong password"
                                     value={password}
                                     disabled={loading}
                                     onChange={e =>
@@ -285,6 +307,8 @@ export default function PasswordRecovery({
                                 />
 
                             </div>
+
+                            <PasswordRequirements password={password} />
 
                         </div>
 
@@ -315,6 +339,20 @@ export default function PasswordRecovery({
 
                             </div>
 
+                            {confirmPassword &&
+                                password !== confirmPassword && (
+                                    <p
+                                        role="alert"
+                                        style={{
+                                            color: "#f87171",
+                                            fontSize: "12px",
+                                            marginTop: "7px"
+                                        }}
+                                    >
+                                        Passwords do not match.
+                                    </p>
+                                )}
+
                         </div>
 
                     </>
@@ -324,7 +362,16 @@ export default function PasswordRecovery({
                 <button
                     className="login-submit"
                     type="submit"
-                    disabled={loading}
+                    disabled={
+                        loading ||
+                        (
+                            stage === "reset" &&
+                            (
+                                !isValidPassword(password) ||
+                                password !== confirmPassword
+                            )
+                        )
+                    }
                 >
 
                     {loading

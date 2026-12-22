@@ -88,7 +88,12 @@ def test_password_hash_uniqueness():
         "",
         "short",
         "a" * 129,
-        12345
+        12345,
+        "abcd123!",
+        "ABCD123!",
+        "Abcdefg!",
+        "Abcdef12",
+        "Abcd123 "
     ]
 )
 def test_invalid_password(password):
@@ -98,11 +103,25 @@ def test_invalid_password(password):
         hash_password(password)
 
 
+@pytest.mark.parametrize(
+    "password",
+    [
+        "Abcd12!x",
+        "Aa1!" + "x" * 124
+    ]
+)
+def test_valid_password_length_boundaries(password):
+
+    stored_hash = hash_password(password)
+
+    assert verify_password(password, stored_hash) is True
+
+
 # TEST 8 — UNICODE AND SPACE PRESERVATION
 
 def test_password_character_preservation():
 
-    password = "  QueryMind-Password-नमस्ते  "
+    password = "  QueryMind-Password-2026-नमस्ते  "
 
     stored_hash = hash_password(password)
 

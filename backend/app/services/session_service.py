@@ -37,10 +37,15 @@ from app.security.session_security import (
 
 logger = logging.getLogger(__name__)
 
+
 SESSION_TTL_SECONDS = 604800
 
+
+# Random dummy password guaranteed to satisfy
+# the configured password complexity requirements.
+
 DUMMY_PASSWORD_HASH = hash_password(
-    secrets.token_urlsafe(32)
+    "Aa1!" + secrets.token_urlsafe(32)
 )
 
 
@@ -60,10 +65,15 @@ class SessionUnavailableError(RuntimeError):
 class LoginResult:
 
     profile: UserProfile
+
     expires_at: datetime
 
     session_token: str = field(repr=False)
 
+
+# =========================================
+# USER LOGIN
+# =========================================
 
 def login_user(request: LoginRequest) -> LoginResult:
 
@@ -99,8 +109,6 @@ def login_user(request: LoginRequest) -> LoginResult:
                 "Invalid email or password."
             )
 
-        # NEW: REQUIRE VERIFIED EMAIL
-
         if user.email_verified_at is None:
 
             raise EmailVerificationRequiredError(
@@ -109,7 +117,9 @@ def login_user(request: LoginRequest) -> LoginResult:
 
         session_token = generate_session_token()
 
-        token_hash = hash_session_token(session_token)
+        token_hash = hash_session_token(
+            session_token
+        )
 
         with engine.begin() as connection:
 
@@ -152,6 +162,10 @@ def login_user(request: LoginRequest) -> LoginResult:
         ) from None
 
 
+# =========================================
+# SESSION AUTHENTICATION
+# =========================================
+
 def authenticate_session(
     session_token: str
 ) -> UserProfile | None:
@@ -162,7 +176,9 @@ def authenticate_session(
 
     try:
 
-        token_hash = hash_session_token(session_token)
+        token_hash = hash_session_token(
+            session_token
+        )
 
         engine = get_app_engine()
 
@@ -185,6 +201,10 @@ def authenticate_session(
         ) from None
 
 
+# =========================================
+# USER LOGOUT
+# =========================================
+
 def logout_user(session_token: str) -> bool:
 
     if not is_valid_session_token(session_token):
@@ -193,7 +213,9 @@ def logout_user(session_token: str) -> bool:
 
     try:
 
-        token_hash = hash_session_token(session_token)
+        token_hash = hash_session_token(
+            session_token
+        )
 
         engine = get_app_engine()
 

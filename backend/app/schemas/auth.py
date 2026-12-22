@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Literal
 from uuid import UUID
 
 from pydantic import (
@@ -15,6 +16,17 @@ from app.security.password_security import (
     MAX_PASSWORD_LENGTH
 )
 
+
+# =========================================
+# DEMO ACCOUNT CONFIGURATION
+# =========================================
+
+DEMO_EMAIL = "demo@querymind"
+
+
+# =========================================
+# STANDARD EMAIL REQUEST
+# =========================================
 
 class AuthEmailRequest(BaseModel):
 
@@ -91,7 +103,21 @@ class RegisterRequest(AuthEmailRequest):
 
 class LoginRequest(AuthEmailRequest):
 
+    email: Literal[DEMO_EMAIL] | EmailStr
+
     password: SecretStr
+
+    @field_validator("email", mode="before")
+    @classmethod
+    def normalize_login_email(cls, value):
+
+        if not isinstance(value, str):
+
+            raise ValueError(
+                "Email must be a string."
+            )
+
+        return value.strip().lower()
 
     @field_validator("password")
     @classmethod
@@ -124,6 +150,6 @@ class UserProfile(BaseModel):
 
     name: str
 
-    email: EmailStr
+    email: Literal[DEMO_EMAIL] | EmailStr
 
     created_at: datetime

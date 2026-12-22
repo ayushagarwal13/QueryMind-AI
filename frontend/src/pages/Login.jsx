@@ -1,7 +1,4 @@
-import React, {
-    useState,
-    useRef
-} from "react";
+import React, { useState, useRef } from "react";
 
 import {
     Mail,
@@ -22,12 +19,16 @@ import {
 } from "lucide-react";
 
 import Brand from "../components/Brand.jsx";
+import PasswordRecovery from "../components/PasswordRecovery.jsx";
+import EmailVerification from "../components/EmailVerification.jsx";
 
-import PasswordRecovery from
-    "../components/PasswordRecovery.jsx";
+import PasswordRequirements from "../components/PasswordRequirements.jsx";
 
-import EmailVerification from
-    "../components/EmailVerification.jsx";
+import {
+    MAX_PASSWORD_LENGTH,
+    isValidPassword,
+    getPasswordError
+} from "../lib/passwordValidation.js";
 
 import {
     loginUser,
@@ -36,6 +37,12 @@ import {
     requestVerification,
     verifyEmail
 } from "../lib/api.js";
+
+
+// Public demo credentials — not administrator credentials.
+
+const DEMO_EMAIL = "demo@querymind";
+const DEMO_PASSWORD = "123456789";
 
 
 const features = [
@@ -63,58 +70,38 @@ const features = [
 export default function Login({ onLogin }) {
 
     const [mode, setMode] = useState("login");
-
     const [name, setName] = useState("");
-
     const [email, setEmail] = useState("");
-
     const [password, setPassword] = useState("");
-
-    const [confirmPassword, setConfirmPassword] =
-        useState("");
-
-    const [showPassword, setShowPassword] =
-        useState(false);
+    const [confirmPassword, setConfirmPassword] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
 
     const [otp, setOtp] = useState("");
-
-    const [challengeId, setChallengeId] =
-        useState(null);
-
-    const [resendAvailableAt, setResendAvailableAt] =
-        useState(0);
+    const [challengeId, setChallengeId] = useState(null);
+    const [resendAvailableAt, setResendAvailableAt] = useState(0);
 
     const [error, setError] = useState("");
-
     const [success, setSuccess] = useState("");
-
     const [loading, setLoading] = useState(false);
 
     const requestInProgress = useRef(false);
 
     const isRegister = mode === "register";
-
     const isVerify = mode === "verify";
 
 
     // COMMON FORM HELPERS
 
     function clearMessages() {
-
         setError("");
         setSuccess("");
-
     }
 
-
     function clearVerification() {
-
         setOtp("");
         setChallengeId(null);
         setResendAvailableAt(0);
-
     }
-
 
     function switchMode() {
 
@@ -122,9 +109,7 @@ export default function Login({ onLogin }) {
             return;
         }
 
-        setMode(
-            isRegister ? "login" : "register"
-        );
+        setMode(isRegister ? "login" : "register");
 
         setPassword("");
         setConfirmPassword("");
@@ -132,9 +117,7 @@ export default function Login({ onLogin }) {
 
         clearMessages();
         clearVerification();
-
     }
-
 
     function backToLogin() {
 
@@ -150,7 +133,31 @@ export default function Login({ onLogin }) {
 
         clearMessages();
         clearVerification();
+    }
 
+
+    // PUBLIC DEMO ACCESS
+
+    function fillDemoCredentials() {
+
+        if (requestInProgress.current) {
+            return;
+        }
+
+        clearMessages();
+        clearVerification();
+
+        setMode("login");
+        setName("");
+        setEmail(DEMO_EMAIL);
+        setPassword(DEMO_PASSWORD);
+        setConfirmPassword("");
+        setShowPassword(false);
+
+        setSuccess(
+            "Demo credentials filled. " +
+            "Click Sign in to workspace to explore QueryMind AI."
+        );
     }
 
 
@@ -165,7 +172,6 @@ export default function Login({ onLogin }) {
         requestInProgress.current = true;
 
         setLoading(true);
-
         clearMessages();
 
         try {
@@ -182,11 +188,8 @@ export default function Login({ onLogin }) {
         } finally {
 
             requestInProgress.current = false;
-
             setLoading(false);
-
         }
-
     }
 
 
@@ -205,7 +208,6 @@ export default function Login({ onLogin }) {
             );
 
             setChallengeId(result.challenge_id);
-
             setOtp("");
 
             setResendAvailableAt(
@@ -227,13 +229,10 @@ export default function Login({ onLogin }) {
                 setResendAvailableAt(
                     Date.now() + 60000
                 );
-
             }
 
             throw error;
-
         }
-
     }
 
 
@@ -245,7 +244,6 @@ export default function Login({ onLogin }) {
     ) {
 
         setEmail(accountEmail);
-
         setMode("verify");
 
         setName("");
@@ -258,7 +256,6 @@ export default function Login({ onLogin }) {
             accountEmail,
             accountPassword
         );
-
     }
 
 
@@ -286,20 +283,28 @@ export default function Login({ onLogin }) {
             );
 
             return;
-
         }
 
-        if (Array.from(password).length > 128) {
+        if (Array.from(password).length > MAX_PASSWORD_LENGTH) {
 
             setError(
                 "Password must not exceed 128 characters."
             );
 
             return;
-
         }
 
         if (isRegister) {
+
+            if (normalizedEmail === DEMO_EMAIL) {
+
+                setError(
+                    "This email is reserved for the public demo. " +
+                    "Please use your personal email to register."
+                );
+
+                return;
+            }
 
             if (!normalizedName) {
 
@@ -308,27 +313,20 @@ export default function Login({ onLogin }) {
                 );
 
                 return;
-
             }
 
-            if (Array.from(password).length < 15) {
+            if (!isValidPassword(password)) {
 
-                setError(
-                    "Password must contain at least 15 characters."
-                );
+                setError(getPasswordError(password));
 
                 return;
-
             }
 
             if (password !== confirmPassword) {
 
                 setError("Passwords do not match.");
-
                 return;
-
             }
-
         }
 
         await runAction(async () => {
@@ -347,7 +345,6 @@ export default function Login({ onLogin }) {
                 );
 
                 return;
-
             }
 
             let user;
@@ -367,19 +364,26 @@ export default function Login({ onLogin }) {
                         "Email verification required."
                 ) {
 
+                    if (normalizedEmail === DEMO_EMAIL) {
+
+                        setPassword("");
+
+                        throw new Error(
+                            "The demo account is currently unavailable. " +
+                            "Please try again later."
+                        );
+                    }
+
                     await startVerification(
                         normalizedEmail,
                         password
                     );
 
                     return;
-
                 }
 
                 setPassword("");
-
                 throw error;
-
             }
 
             const authenticatedUser =
@@ -392,15 +396,12 @@ export default function Login({ onLogin }) {
                 throw new Error(
                     "Session verification failed."
                 );
-
             }
 
             setPassword("");
 
             onLogin(authenticatedUser);
-
         });
-
     }
 
 
@@ -420,7 +421,6 @@ export default function Login({ onLogin }) {
             );
 
             return;
-
         }
 
         await runAction(async () => {
@@ -437,7 +437,6 @@ export default function Login({ onLogin }) {
                 throw new Error(
                     "Email verification could not be completed."
                 );
-
             }
 
             setMode("login");
@@ -452,9 +451,7 @@ export default function Login({ onLogin }) {
                 "Email verified successfully. " +
                 "Sign in to access your workspace."
             );
-
         });
-
     }
 
 
@@ -466,17 +463,12 @@ export default function Login({ onLogin }) {
             Date.now() < resendAvailableAt ||
             requestInProgress.current
         ) {
-
             return;
-
         }
 
         await runAction(async () => {
-
             await sendCode(email, password);
-
         });
-
     }
 
 
@@ -487,7 +479,6 @@ export default function Login({ onLogin }) {
             <div className="login-background-grid" />
 
             <div className="login-glow login-glow-left" />
-
             <div className="login-glow login-glow-right" />
 
 
@@ -500,30 +491,21 @@ export default function Login({ onLogin }) {
                 <div className="login-intro-content">
 
                     <div className="eyebrow">
-
                         <Sparkles size={15} />
-
                         AI-POWERED DATA INTELLIGENCE
-
                     </div>
 
                     <h1>
-
                         Your data.<br />
-
                         Your questions.<br />
-
                         <span>Your intelligence.</span>
-
                     </h1>
 
                     <p className="login-description">
-
                         Unlock the power of your database
                         with intelligent natural-language
                         queries, secure execution and
                         actionable insights.
-
                     </p>
 
                     <div className="login-features">
@@ -540,25 +522,16 @@ export default function Login({ onLogin }) {
                                 >
 
                                     <div className="feature-icon">
-
                                         <Icon size={22} />
-
                                     </div>
 
                                     <div>
-
                                         <h3>{feature.title}</h3>
-
-                                        <p>
-                                            {feature.description}
-                                        </p>
-
+                                        <p>{feature.description}</p>
                                     </div>
 
                                 </div>
-
                             );
-
                         })}
 
                     </div>
@@ -566,11 +539,8 @@ export default function Login({ onLogin }) {
                 </div>
 
                 <div className="login-intro-footer">
-
                     <Database size={17} />
-
                     Enterprise Database Intelligence Platform
-
                 </div>
 
             </section>
@@ -591,10 +561,9 @@ export default function Login({ onLogin }) {
                                 backToLogin();
 
                                 setSuccess(
-                                    "Password reset successfully. "
-                                    + "Sign in with your new password."
+                                    "Password reset successfully. " +
+                                    "Sign in with your new password."
                                 );
-
                             }}
                         />
 
@@ -621,7 +590,6 @@ export default function Login({ onLogin }) {
                                 {isRegister
                                     ? <UserRound size={30} />
                                     : <Fingerprint size={30} />}
-
                             </div>
 
                             <div className="login-card-header">
@@ -640,6 +608,93 @@ export default function Login({ onLogin }) {
 
                             </div>
 
+
+                            {/* PUBLIC DEMO ACCESS */}
+
+                            {!isRegister && (
+
+                                <div
+                                    className="demo-notice"
+                                    style={{
+                                        marginBottom: "20px",
+                                        background: "rgba(45,212,191,0.06)",
+                                        border: "1px solid rgba(45,212,191,0.22)",
+                                        borderRadius: "10px",
+                                        padding: "14px"
+                                    }}
+                                >
+
+                                    <Sparkles
+                                        size={19}
+                                        color="#2dd4bf"
+                                        style={{ flexShrink: 0 }}
+                                    />
+
+                                    <div style={{ flex: 1 }}>
+
+                                        <strong style={{ color: "#2dd4bf" }}>
+                                            Explore the Live Demo
+                                        </strong>
+
+                                        <p style={{ marginTop: "5px" }}>
+                                            Try QueryMind AI without creating
+                                            an account or verifying your email.
+                                        </p>
+
+                                        <div
+                                            style={{
+                                                marginTop: "10px",
+                                                fontSize: "12px",
+                                                lineHeight: 1.8,
+                                                color: "var(--text-secondary)"
+                                            }}
+                                        >
+
+                                            <div>
+                                                Email:{" "}
+                                                <code>{DEMO_EMAIL}</code>
+                                            </div>
+
+                                            <div>
+                                                Password:{" "}
+                                                <code>{DEMO_PASSWORD}</code>
+                                            </div>
+
+                                        </div>
+
+                                        <button
+                                            type="button"
+                                            className="demo-fill-button"
+                                            disabled={loading}
+                                            onClick={fillDemoCredentials}
+                                            style={{ marginTop: "10px" }}
+                                        >
+
+                                            Try Demo
+                                            <ArrowRight size={14} />
+
+                                        </button>
+
+                                        <p
+                                            style={{
+                                                fontSize: "11px",
+                                                marginTop: "8px",
+                                                color: "var(--text-muted)"
+                                            }}
+                                        >
+                                            Shared demo account.
+                                            Usage limits apply.
+                                            Persistent query history is disabled.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+                            )}
+
+
+                            {/* LOGIN AND REGISTRATION FORM */}
+
                             <form
                                 className="login-form"
                                 onSubmit={handleSubmit}
@@ -651,9 +706,7 @@ export default function Login({ onLogin }) {
                                     <div className="form-group">
 
                                         <label htmlFor="name">
-
                                             Full name
-
                                         </label>
 
                                         <div className="input-wrapper">
@@ -669,13 +722,8 @@ export default function Login({ onLogin }) {
                                                 maxLength={100}
                                                 disabled={loading}
                                                 onChange={(event) => {
-
-                                                    setName(
-                                                        event.target.value
-                                                    );
-
+                                                    setName(event.target.value);
                                                     clearMessages();
-
                                                 }}
                                                 required
                                             />
@@ -683,16 +731,13 @@ export default function Login({ onLogin }) {
                                         </div>
 
                                     </div>
-
                                 )}
 
 
                                 <div className="form-group">
 
                                     <label htmlFor="email">
-
                                         Email address
-
                                     </label>
 
                                     <div className="input-wrapper">
@@ -708,13 +753,8 @@ export default function Login({ onLogin }) {
                                             maxLength={254}
                                             disabled={loading}
                                             onChange={(event) => {
-
-                                                setEmail(
-                                                    event.target.value
-                                                );
-
+                                                setEmail(event.target.value);
                                                 clearMessages();
-
                                             }}
                                             required
                                         />
@@ -727,9 +767,7 @@ export default function Login({ onLogin }) {
                                 <div className="form-group">
 
                                     <label htmlFor="password">
-
                                         Password
-
                                     </label>
 
                                     <div className="input-wrapper">
@@ -756,13 +794,8 @@ export default function Login({ onLogin }) {
                                             value={password}
                                             disabled={loading}
                                             onChange={(event) => {
-
-                                                setPassword(
-                                                    event.target.value
-                                                );
-
+                                                setPassword(event.target.value);
                                                 clearMessages();
-
                                             }}
                                             required
                                         />
@@ -778,12 +811,9 @@ export default function Login({ onLogin }) {
                                             }
                                             aria-pressed={showPassword}
                                             onClick={() => {
-
                                                 setShowPassword(
-                                                    (previous) =>
-                                                        !previous
+                                                    (previous) => !previous
                                                 );
-
                                             }}
                                         >
 
@@ -797,18 +827,7 @@ export default function Login({ onLogin }) {
 
                                     {isRegister && (
 
-                                        <p
-                                            style={{
-                                                color: "#94a3b8",
-                                                fontSize: "12px",
-                                                marginTop: "7px"
-                                            }}
-                                        >
-
-                                            Use 15–128 characters.
-
-                                        </p>
-
+                                        <PasswordRequirements password={password} />
                                     )}
 
                                 </div>
@@ -819,9 +838,7 @@ export default function Login({ onLogin }) {
                                     <div className="form-group">
 
                                         <label htmlFor="confirm-password">
-
                                             Confirm password
-
                                         </label>
 
                                         <div className="input-wrapper">
@@ -840,62 +857,78 @@ export default function Login({ onLogin }) {
                                                 value={confirmPassword}
                                                 disabled={loading}
                                                 onChange={(event) => {
-
                                                     setConfirmPassword(
                                                         event.target.value
                                                     );
-
                                                     clearMessages();
-
                                                 }}
                                                 required
                                             />
 
                                         </div>
 
-                                    </div>
+                                        {confirmPassword &&
+                                            password !== confirmPassword && (
+                                                <p
+                                                    role="alert"
+                                                    style={{
+                                                        color: "#f87171",
+                                                        fontSize: "12px",
+                                                        marginTop: "7px"
+                                                    }}
+                                                >
+                                                    Passwords do not match.
+                                                </p>
+                                            )}
 
+                                    </div>
                                 )}
 
 
                                 <button
                                     type="submit"
                                     className="login-submit"
-                                    disabled={loading}
+                                    disabled={
+                                        loading ||
+                                        (
+                                            isRegister &&
+                                            (
+                                                !isValidPassword(password) ||
+                                                password !== confirmPassword
+                                            )
+                                        )
+                                    }
                                 >
 
                                     {loading
-
                                         ? (
                                             isRegister
                                                 ? "Creating account..."
                                                 : "Signing in..."
                                         )
-
                                         : (
                                             isRegister
                                                 ? "Create account"
                                                 : "Sign in to workspace"
                                         )
-
                                     }
 
                                     {loading
-
                                         ? (
                                             <LoaderCircle
                                                 size={19}
                                                 className="rotating"
                                             />
                                         )
-
                                         : <ArrowRight size={19} />
-
                                     }
 
                                 </button>
 
                             </form>
+
+
+                            {/* PASSWORD RECOVERY */}
 
                             {!isRegister && (
 
@@ -905,28 +938,46 @@ export default function Login({ onLogin }) {
                                     disabled={loading}
                                     onClick={() => {
 
+                                        if (
+                                            email.trim().toLowerCase()
+                                            === DEMO_EMAIL
+                                        ) {
+
+                                            clearMessages();
+
+                                            setError(
+                                                "The public demo password " +
+                                                "cannot be changed or reset."
+                                            );
+
+                                            return;
+                                        }
+
                                         clearMessages();
                                         clearVerification();
+
                                         setPassword("");
                                         setConfirmPassword("");
                                         setShowPassword(false);
-                                        setMode("recovery");
 
+                                        setMode("recovery");
                                     }}
                                     style={{
                                         display: "block",
                                         margin: "14px 0 0 auto"
                                     }}
                                 >
-                                    Forgot password?
-                                </button>
 
+                                    Forgot password?
+
+                                </button>
                             )}
 
 
-
-
                             <div className="login-divider" />
+
+
+                            {/* ACCOUNT MODE SWITCH */}
 
                             <div className="demo-notice">
 
@@ -935,19 +986,15 @@ export default function Login({ onLogin }) {
                                 <div>
 
                                     <strong>
-
                                         {isRegister
                                             ? "Already have an account?"
                                             : "New to QueryMind AI?"}
-
                                     </strong>
 
                                     <p>
-
                                         {isRegister
                                             ? "Sign in using your existing account."
                                             : "Create your personal database workspace."}
-
                                     </p>
 
                                     <button
@@ -970,7 +1017,6 @@ export default function Login({ onLogin }) {
                             </div>
 
                         </>
-
                     )}
 
 
@@ -989,7 +1035,6 @@ export default function Login({ onLogin }) {
                             <span>{error}</span>
 
                         </div>
-
                     )}
 
 
@@ -1022,10 +1067,10 @@ export default function Login({ onLogin }) {
                             <span>{success}</span>
 
                         </div>
-
                     )}
 
                 </div>
+
 
                 <div className="login-security">
 
@@ -1083,9 +1128,7 @@ export default function Login({ onLogin }) {
                             fontWeight: 600
                         }}
                     >
-
                         Ayush Agarwal
-
                     </strong>
 
                 </div>
@@ -1097,16 +1140,12 @@ export default function Login({ onLogin }) {
                         color: "var(--text-muted)"
                     }}
                 >
-
                     {"\u00A9"} 2026 QueryMind AI.
                     All rights reserved.
-
                 </p>
 
             </footer>
 
         </main>
-
     );
-
 }

@@ -18,7 +18,10 @@ from app.api.auth_dependencies import (
     require_trusted_origin
 )
 
-from app.schemas.auth import UserProfile
+from app.schemas.auth import (
+    UserProfile,
+    DEMO_EMAIL
+)
 
 from app.services import history_service
 
@@ -37,6 +40,34 @@ class SavedStatusRequest(BaseModel):
 
     saved: StrictBool
 
+
+# =========================================
+# DEMO ACCOUNT PROTECTION
+# =========================================
+
+def is_demo_user(user: UserProfile) -> bool:
+
+    return (
+        str(user.email).strip().lower() == DEMO_EMAIL
+    )
+
+
+def require_history_access(user: UserProfile) -> None:
+
+    if is_demo_user(user):
+
+        raise HTTPException(
+            status_code=403,
+            detail=(
+                "Persistent query history is disabled "
+                "for the public demo account."
+            )
+        )
+
+
+# =========================================
+# HISTORY OPERATION HANDLER
+# =========================================
 
 def perform(operation, *args):
 
@@ -59,10 +90,20 @@ def perform(operation, *args):
         ) from None
 
 
+# =========================================
+# LIST QUERY HISTORY
+# =========================================
+
 @router.get("")
 def history(
     user: UserProfile = Depends(get_current_user)
 ):
+
+    if is_demo_user(user):
+
+        return {
+            "entries": []
+        }
 
     return {
         "entries": perform(
@@ -72,11 +113,17 @@ def history(
     }
 
 
+# =========================================
+# QUERY HISTORY DETAILS
+# =========================================
+
 @router.get("/{entry_id}")
 def history_detail(
     entry_id: UUID,
     user: UserProfile = Depends(get_current_user)
 ):
+
+    require_history_access(user)
 
     entry = perform(
         history_service.get_entry,
@@ -94,6 +141,10 @@ def history_detail(
     return entry
 
 
+# =========================================
+# SAVE QUERY RESULT
+# =========================================
+
 @router.patch(
     "/{entry_id}/saved",
     dependencies=[Depends(require_trusted_origin)]
@@ -103,6 +154,8 @@ def save_result(
     payload: SavedStatusRequest,
     user: UserProfile = Depends(get_current_user)
 ):
+
+    require_history_access(user)
 
     result = perform(
         history_service.set_saved,
@@ -121,6 +174,10 @@ def save_result(
     return result
 
 
+# =========================================
+# DELETE QUERY RESULT
+# =========================================
+
 @router.delete(
     "/{entry_id}",
     status_code=204,
@@ -131,6 +188,8 @@ def delete_result(
     entry_id: UUID,
     user: UserProfile = Depends(get_current_user)
 ):
+
+    require_history_access(user)
 
     deleted = perform(
         history_service.delete_entry,

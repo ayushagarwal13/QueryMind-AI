@@ -9,7 +9,10 @@ from starlette.concurrency import run_in_threadpool
 
 from app.api.auth_dependencies import get_current_user
 
-from app.schemas.auth import UserProfile
+from app.schemas.auth import (
+    UserProfile,
+    DEMO_EMAIL
+)
 
 from app.services import history_service
 
@@ -19,6 +22,10 @@ from app.repositories.history_repository import HistoryQuotaError
 logger = logging.getLogger(__name__)
 
 
+# =========================================
+# WORKSPACE USER BINDING
+# =========================================
+
 def bind_workspace_user(
     request: Request,
     profile: UserProfile = Depends(get_current_user)
@@ -26,6 +33,14 @@ def bind_workspace_user(
 
     request.state.workspace_user_id = profile.id
 
+    request.state.workspace_is_demo = (
+        str(profile.email).strip().lower() == DEMO_EMAIL
+    )
+
+
+# =========================================
+# QUERY HISTORY RECORDING
+# =========================================
 
 def decorate_query_response(
     response: Response,
@@ -102,6 +117,10 @@ def decorate_query_response(
     return response
 
 
+# =========================================
+# HISTORY RECORDING ROUTE
+# =========================================
+
 class HistoryRecordingRoute(APIRoute):
 
     def get_route_handler(self):
@@ -118,10 +137,17 @@ class HistoryRecordingRoute(APIRoute):
                 None
             )
 
+            is_demo = getattr(
+                request.state,
+                "workspace_is_demo",
+                False
+            )
+
             if (
                 request.method != "POST"
                 or not request.url.path.endswith("/query")
                 or user_id is None
+                or is_demo
             ):
                 return response
 

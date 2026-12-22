@@ -25,7 +25,7 @@ BASE = "/api/v1/auth"
 
 EMAIL = "test@example.com"
 
-PASSWORD = "QueryMind-Test-Password"
+PASSWORD = "QueryMind-Test-Password-2026"
 
 
 PAYLOADS = {
@@ -261,3 +261,25 @@ def test_recovery_rate_limit_policy(context):
         "max_requests": 3,
         "window_seconds": 3600
     }
+
+
+@pytest.mark.parametrize(
+    "endpoint,field",
+    [
+        ("register", "password"),
+        ("reset-password", "new_password")
+    ]
+)
+def test_weak_password_rejected(context, endpoint, field):
+
+    payload = {
+        **PAYLOADS[endpoint],
+        field: "QueryMind-Test-Password"
+    }
+
+    response = post(context, endpoint, payload)
+
+    assert response.status_code == 422
+
+    context.register.assert_not_called()
+    context.complete_reset.assert_not_called()
