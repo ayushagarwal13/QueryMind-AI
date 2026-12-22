@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field, SecretStr
 
@@ -49,6 +50,14 @@ class Settings(BaseSettings):
     OTP_SECRET_KEY: SecretStr | None = None
 
     # EMAIL DELIVERY CONFIGURATION
+
+    EMAIL_PROVIDER: Literal["resend", "brevo"] = "resend"
+
+    BREVO_API_KEY: SecretStr | None = None
+
+    BREVO_SENDER_EMAIL: str = ""
+
+    BREVO_SENDER_NAME: str = "QueryMind AI"
 
     RESEND_API_KEY: SecretStr | None = None
 

@@ -42,7 +42,6 @@ import {
 // Public demo credentials — not administrator credentials.
 
 const DEMO_EMAIL = "demo@querymind";
-const DEMO_PASSWORD = "123456789";
 
 
 const features = [
@@ -133,31 +132,6 @@ export default function Login({ onLogin }) {
 
         clearMessages();
         clearVerification();
-    }
-
-
-    // PUBLIC DEMO ACCESS
-
-    function fillDemoCredentials() {
-
-        if (requestInProgress.current) {
-            return;
-        }
-
-        clearMessages();
-        clearVerification();
-
-        setMode("login");
-        setName("");
-        setEmail(DEMO_EMAIL);
-        setPassword(DEMO_PASSWORD);
-        setConfirmPassword("");
-        setShowPassword(false);
-
-        setSuccess(
-            "Demo credentials filled. " +
-            "Click Sign in to workspace to explore QueryMind AI."
-        );
     }
 
 
@@ -607,90 +581,6 @@ export default function Login({ onLogin }) {
                                 </p>
 
                             </div>
-
-
-                            {/* PUBLIC DEMO ACCESS */}
-
-                            {!isRegister && (
-
-                                <div
-                                    className="demo-notice"
-                                    style={{
-                                        marginBottom: "20px",
-                                        background: "rgba(45,212,191,0.06)",
-                                        border: "1px solid rgba(45,212,191,0.22)",
-                                        borderRadius: "10px",
-                                        padding: "14px"
-                                    }}
-                                >
-
-                                    <Sparkles
-                                        size={19}
-                                        color="#2dd4bf"
-                                        style={{ flexShrink: 0 }}
-                                    />
-
-                                    <div style={{ flex: 1 }}>
-
-                                        <strong style={{ color: "#2dd4bf" }}>
-                                            Explore the Live Demo
-                                        </strong>
-
-                                        <p style={{ marginTop: "5px" }}>
-                                            Try QueryMind AI without creating
-                                            an account or verifying your email.
-                                        </p>
-
-                                        <div
-                                            style={{
-                                                marginTop: "10px",
-                                                fontSize: "12px",
-                                                lineHeight: 1.8,
-                                                color: "var(--text-secondary)"
-                                            }}
-                                        >
-
-                                            <div>
-                                                Email:{" "}
-                                                <code>{DEMO_EMAIL}</code>
-                                            </div>
-
-                                            <div>
-                                                Password:{" "}
-                                                <code>{DEMO_PASSWORD}</code>
-                                            </div>
-
-                                        </div>
-
-                                        <button
-                                            type="button"
-                                            className="demo-fill-button"
-                                            disabled={loading}
-                                            onClick={fillDemoCredentials}
-                                            style={{ marginTop: "10px" }}
-                                        >
-
-                                            Try Demo
-                                            <ArrowRight size={14} />
-
-                                        </button>
-
-                                        <p
-                                            style={{
-                                                fontSize: "11px",
-                                                marginTop: "8px",
-                                                color: "var(--text-muted)"
-                                            }}
-                                        >
-                                            Shared demo account.
-                                            Usage limits apply.
-                                            Persistent query history is disabled.
-                                        </p>
-
-                                    </div>
-
-                                </div>
-                            )}
 
 
                             {/* LOGIN AND REGISTRATION FORM */}

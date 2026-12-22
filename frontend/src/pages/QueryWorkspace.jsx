@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 
 import {
     Sparkles,
@@ -69,6 +69,35 @@ export default function QueryWorkspace({
     error = ""
 
 }) {
+
+
+    const resultRef = useRef(null);
+
+    const showResults = Boolean(response) && !loading;
+
+    useEffect(() => {
+
+        if (!showResults) {
+            return;
+        }
+
+        const frame = window.requestAnimationFrame(() => {
+
+            const reduceMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+            resultRef.current?.scrollIntoView({
+                behavior: reduceMotion ? "auto" : "smooth",
+                block: "start",
+                inline: "nearest"
+            });
+
+        });
+
+        return () => window.cancelAnimationFrame(frame);
+
+    }, [showResults]);
 
 
     const remainingCharacters =
@@ -355,6 +384,32 @@ export default function QueryWorkspace({
             </section>
 
 
+            {/* ACTUAL DATABASE RESULTS */}
+
+            {showResults && (
+
+                <div
+                    ref={resultRef}
+                    style={{ scrollMarginTop: "16px" }}
+                >
+
+                    <Results
+
+                        key={
+                            response.id ??
+                            response.timestamp ??
+                            response.question
+                        }
+
+                        response={response}
+
+                    />
+
+                </div>
+
+            )}
+
+
             {/* SUGGESTED QUESTIONS */}
 
             <section className="suggestions-panel">
@@ -419,23 +474,7 @@ export default function QueryWorkspace({
             </section>
 
 
-            {/* ACTUAL DATABASE RESULTS */}
 
-            {response && !loading && (
-
-                <Results
-
-                    key={
-                        response.id ??
-                        response.timestamp ??
-                        response.question
-                    }
-
-                    response={response}
-
-                />
-
-            )}
 
 
             {/* INITIAL EMPTY STATE */}

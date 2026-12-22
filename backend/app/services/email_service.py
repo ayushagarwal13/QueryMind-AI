@@ -11,6 +11,10 @@ from email_validator import (
 
 from app.config import settings
 
+from app.services.brevo_email_provider import (
+    send_brevo_email
+)
+
 from app.templates.email_templates import (
     build_verification_email
 )
@@ -36,16 +40,41 @@ def _send_otp_email(
     purpose: str
 ) -> str:
 
-    key = settings.RESEND_API_KEY
+    provider = settings.EMAIL_PROVIDER
 
-    if (
-        key is None
-        or not key.get_secret_value().startswith("re_")
-        or not settings.EMAIL_FROM.strip()
-    ):
+    if provider == "resend":
+
+        key = settings.RESEND_API_KEY
+
+        if (
+            key is None
+            or not key.get_secret_value().startswith("re_")
+            or not settings.EMAIL_FROM.strip()
+        ):
+
+            raise EmailDeliveryError(
+                "Email service is not configured."
+            )
+
+    elif provider == "brevo":
+
+        key = settings.BREVO_API_KEY
+
+        if (
+            key is None
+            or not key.get_secret_value().strip()
+            or not settings.BREVO_SENDER_EMAIL.strip()
+            or not settings.BREVO_SENDER_NAME.strip()
+        ):
+
+            raise EmailDeliveryError(
+                "Email service is not configured."
+            )
+
+    else:
 
         raise EmailDeliveryError(
-            "Email service is not configured."
+            "Email provider is not supported."
         )
 
     if not isinstance(challenge_id, UUID):
@@ -141,6 +170,20 @@ def _send_otp_email(
         raise ValueError("Invalid email purpose.")
 
     try:
+
+        if provider == "brevo":
+
+            return send_brevo_email(
+                api_key=key.get_secret_value().strip(),
+                sender_email=settings.BREVO_SENDER_EMAIL,
+                sender_name=settings.BREVO_SENDER_NAME,
+                recipient=recipient,
+                subject=subject,
+                html=html,
+                message=message,
+                challenge_id=challenge_id,
+                timeout=EMAIL_TIMEOUT_SECONDS
+            )
 
         response = httpx.post(
             RESEND_API_URL,
