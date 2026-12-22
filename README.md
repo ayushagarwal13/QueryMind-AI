@@ -11,6 +11,11 @@
   <a href="docs/QueryMind_AI_Technical_Handbook.pdf">
     <img src="https://img.shields.io/badge/Technical_Handbook-Read_PDF-2563EB?style=for-the-badge">
   </a>
+
+  <a href="https://youtu.be/1X_8g0zJxN8">
+    <img src="https://img.shields.io/badge/YouTube-Video_Walkthrough-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube Demonstration">
+  </a>
+
 </p>
 
 
@@ -594,6 +599,8 @@ Built to make database intelligence accessible through natural language.
 
 
 ## Product Walkthrough
+
+[Watch the complete YouTube demonstration](https://youtu.be/1X_8g0zJxN8)
 
 ### Natural Language Query Workspace
 
